@@ -1,222 +1,184 @@
 /**
  * dashboard.js
- * Controls live synchronization between the dashboard UI, homepage preview,
- * and the Google Apps Script aggregated statistics endpoint.
- * - Auto-refreshes every 60 seconds without overlapping requests
- * - Manual refresh button
- * - Last updated timestamp
- * - Honest empty, unconfigured, loading, and error states (zero fake data)
+ * Dual-survey live dashboard manager with independent datasets:
+ *   - Survey 01 Results (Blue/Indigo)
+ *   - Survey 02 Results (Teal/Green)
+ * Supports manual refresh button, loading indicator, 60s background sync,
+ * and honest empty/setup states (zero fabricated statistics).
  */
 
 (function (global) {
   'use strict';
 
-  var isFetching = false;
-  var autoRefreshTimer = null;
+  var activeSurvey = 'survey01';
+  var fetching = { survey01: false, survey02: false };
+  var autoTimer = null;
 
-  function formatTimestamp(isoString) {
-    try {
-      var d = isoString ? new Date(isoString) : new Date();
-      return d.toLocaleString(undefined, {
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit'
-      });
-    } catch (err) {
-      return 'Just now';
+  function setLoading(loading) {
+    var btn = document.getElementById('dashboard-refresh-btn');
+    var icon = document.getElementById('dashboard-refresh-icon');
+    var bar = document.getElementById('dashboard-loading-bar');
+    if (btn) btn.disabled = loading;
+    if (icon) icon.classList.toggle('is-spinning', loading);
+    if (bar) bar.classList.toggle('hidden', !loading);
+  }
+
+  function showNotice(type, title, message) {
+    var el = document.getElementById('dashboard-banner-' + activeSurvey);
+    var tEl = document.getElementById('dashboard-banner-title-' + activeSurvey);
+    var mEl = document.getElementById('dashboard-banner-msg-' + activeSurvey);
+    if (!el || !tEl || !mEl) return;
+    el.classList.remove('hidden', 'is-error');
+    if (type === 'error') el.classList.add('is-error');
+    tEl.textContent = title;
+    mEl.textContent = message;
+  }
+
+  function hideNotice(surveyId) {
+    var el = document.getElementById('dashboard-banner-' + surveyId);
+    if (el) el.classList.add('hidden');
+  }
+
+  function updateKPIs(surveyId, data) {
+    var s = (data && data.summary) || {};
+    var total = Number((data && data.totalResponses) || 0);
+
+    if (surveyId === 'survey01') {
+      var exp = s.mostCommonExperience || { label: 'No data yet', count: 0, percentage: 0 };
+      var loc = s.mostCommonLocation || { label: 'No data yet', count: 0, percentage: 0 };
+      var chal = s.mostReportedChallenge || { label: 'No data yet', count: 0, percentage: 0 };
+
+      setText('s1-kpi-total', String(total));
+      setText('s1-kpi-exp', exp.label);
+      setText('s1-kpi-exp-sub', exp.count > 0 ? exp.count + ' response(s) • ' + exp.percentage + '%' : 'Question 1');
+      setText('s1-kpi-loc', loc.label);
+      setText('s1-kpi-loc-sub', loc.count > 0 ? loc.count + ' response(s) • ' + loc.percentage + '%' : 'Question 3');
+      setText('s1-kpi-chal', chal.label);
+      setText('s1-kpi-chal-sub', chal.count > 0 ? chal.count + ' selection(s) • ' + chal.percentage + '%' : 'Question 5');
+      setText('card-s1-count', total + (total === 1 ? ' response' : ' responses'));
+    } else {
+      var uniq = Number(s.uniqueRespondents || 0);
+      var diff = s.mostCommonDifficulty || { label: 'No data yet', count: 0, percentage: 0 };
+      var yes = s.trainingInterestYes || { count: 0, percentage: 0 };
+
+      setText('s2-kpi-total', String(total));
+      setText('s2-kpi-unique', String(uniq));
+      setText('s2-kpi-diff', diff.label);
+      setText('s2-kpi-diff-sub', diff.count > 0 ? diff.count + ' selection(s) • ' + diff.percentage + '%' : 'Question 1');
+      setText('s2-kpi-training', yes.count > 0 ? yes.percentage + '%' : 'No data yet');
+      setText('s2-kpi-training-sub', yes.count > 0 ? yes.count + ' answered "Yes"' : 'Question 10');
+      setText('card-s2-count', total + (total === 1 ? ' response' : ' responses'));
     }
   }
 
-  function setSyncState(state, label) {
-    var badge = document.getElementById('sync-status-badge');
-    var labelEl = document.getElementById('sync-status-label');
-    if (badge) {
-      badge.classList.remove('live', 'warning', 'error');
-      if (state) badge.classList.add(state);
-    }
-    if (labelEl) labelEl.textContent = label;
+  function setText(id, text) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = text;
   }
 
-  function showBanner(type, title, message) {
-    var banner = document.getElementById('dashboard-banner');
-    var titleEl = document.getElementById('dashboard-banner-title');
-    var msgEl = document.getElementById('dashboard-banner-message');
-    if (!banner || !titleEl || !msgEl) return;
-
-    banner.classList.remove('hidden', 'is-error');
-    if (type === 'error') banner.classList.add('is-error');
-    titleEl.textContent = title;
-    msgEl.textContent = message;
-  }
-
-  function hideBanner() {
-    var banner = document.getElementById('dashboard-banner');
-    if (banner) banner.classList.add('hidden');
-  }
-
-  function setLoadingUI(loading) {
-    var loadingBar = document.getElementById('dashboard-loading-bar');
-    var refreshBtn = document.getElementById('manual-refresh-btn');
-    var refreshIcon = document.getElementById('refresh-icon');
-
-    if (loadingBar) loadingBar.classList.toggle('hidden', !loading);
-    if (refreshBtn) refreshBtn.disabled = loading;
-    if (refreshIcon) refreshIcon.classList.toggle('is-spinning', loading);
-  }
-
-  function updateSummaryUI(data) {
-    var summary = (data && data.summary) || {};
-    var total = Number(data && data.totalResponses ? data.totalResponses : 0);
-
-    var exp = summary.mostCommonExperience || { label: 'No data yet', count: 0, percentage: 0 };
-    var loc = summary.mostCommonLocation || { label: 'No data yet', count: 0, percentage: 0 };
-    var chal = summary.mostReportedChallenge || { label: 'No data yet', count: 0, percentage: 0 };
-
-    // Dashboard KPI cards
-    var kpiTotal = document.getElementById('kpi-total-responses');
-    var kpiExp = document.getElementById('kpi-common-experience');
-    var kpiExpSub = document.getElementById('kpi-experience-sub');
-    var kpiLoc = document.getElementById('kpi-common-location');
-    var kpiLocSub = document.getElementById('kpi-location-sub');
-    var kpiChal = document.getElementById('kpi-common-challenge');
-    var kpiChalSub = document.getElementById('kpi-challenge-sub');
-
-    if (kpiTotal) kpiTotal.textContent = String(total);
-    if (kpiExp) kpiExp.textContent = exp.label;
-    if (kpiExpSub) {
-      kpiExpSub.textContent = exp.count > 0 ? exp.count + ' response(s) • ' + exp.percentage + '%' : 'Question 1';
-    }
-    if (kpiLoc) kpiLoc.textContent = loc.label;
-    if (kpiLocSub) {
-      kpiLocSub.textContent = loc.count > 0 ? loc.count + ' response(s) • ' + loc.percentage + '%' : 'Question 3';
-    }
-    if (kpiChal) kpiChal.textContent = chal.label;
-    if (kpiChalSub) {
-      kpiChalSub.textContent = chal.count > 0 ? chal.count + ' selection(s) • ' + chal.percentage + '%' : 'Question 5';
-    }
-
-    // Homepage preview card
-    var pTotal = document.getElementById('preview-total');
-    var pExp = document.getElementById('preview-experience');
-    var pLoc = document.getElementById('preview-location');
-    var pChal = document.getElementById('preview-challenge');
-    var pNote = document.getElementById('preview-status-note');
-
-    if (pTotal) pTotal.textContent = String(total);
-    if (pExp) pExp.textContent = exp.label;
-    if (pLoc) pLoc.textContent = loc.label;
-    if (pChal) pChal.textContent = chal.label;
-    if (pNote) {
-      pNote.textContent = '';
-    }
-  }
-
-  function applyUnconfiguredState() {
-    setSyncState('warning', 'Setup required');
-    showBanner(
-      'warning',
-      'Live Google Sheets connection is ready to configure',
-      'No fabricated statistics are displayed. Deploy the Apps Script files in /backend/, link your existing Google Form and Sheets IDs, and paste the Web App URL into js/api.js to activate live data.'
-    );
-
-    var pNote = document.getElementById('preview-status-note');
-    if (pNote) {
-      pNote.textContent =
-        'Live feed not yet configured — real statistics appear once APPS_SCRIPT_URL is set in js/api.js.';
-    }
-
-    var lastEl = document.getElementById('last-updated-text');
-    if (lastEl) lastEl.textContent = 'Last updated: awaiting configuration';
-
-    global.RuralEduCharts.renderAll(
-      { totalResponses: 0, questions: {} },
-      'Connect the Google Apps Script backend to display live results.'
-    );
-  }
-
-  function refresh(forceManual) {
-    if (isFetching) return;
-
-    if (!global.RuralEduAPI.isConfigured()) {
-      applyUnconfiguredState();
+  function refresh(surveyId, showSpinner) {
+    var sid = surveyId || activeSurvey;
+    if (fetching[sid]) return;
+    if (!global.SurveyPortalAPI.isConfigured()) {
+      global.SurveyPortalCharts.renderSurvey(sid, { totalResponses: 0, questions: {} }, 'Backend URL is not configured yet.');
       return;
     }
 
-    isFetching = true;
-    setLoadingUI(true);
-    if (forceManual) {
-      setSyncState('', 'Refreshing…');
-    }
+    fetching[sid] = true;
+    if (showSpinner && sid === activeSurvey) setLoading(true);
 
-    global.RuralEduAPI.fetchDashboardStatistics()
+    global.SurveyPortalAPI.fetchDashboardStatistics(sid)
       .then(function (data) {
         if (!data || data.configured === false) {
-          applyUnconfiguredState();
+          updateKPIs(sid, { totalResponses: 0, summary: {} });
+          global.SurveyPortalCharts.renderSurvey(
+            sid,
+            { totalResponses: 0, questions: {} },
+            'Complete Survey 02 setup in Google Apps Script to activate live data.'
+          );
+          if (sid === activeSurvey) {
+            showNotice(
+              'warning',
+              'Survey not yet connected',
+              (data && data.message) || 'Run setupSurvey02() in Google Apps Script to create and link the dedicated Form and Spreadsheet.'
+            );
+          }
           return;
         }
         if (data.ok === false) {
           throw new Error(data.message || 'Backend reported an error.');
         }
 
-        hideBanner();
-        updateSummaryUI(data);
-        global.RuralEduCharts.renderAll(
+        hideNotice(sid);
+        updateKPIs(sid, data);
+        global.SurveyPortalCharts.renderSurvey(
+          sid,
           data,
-          'No responses recorded yet. Be the first teacher to complete the questionnaire.'
+          'No responses recorded yet. Be the first to complete this survey.'
         );
-
-        var lastEl = document.getElementById('last-updated-text');
-        if (lastEl) {
-          lastEl.textContent = 'Last updated: ' + formatTimestamp(data.lastUpdated);
-        }
-        setSyncState('live', 'Live • Auto-refresh 60s');
       })
-      .catch(function (err) {
-        if (err && err.message === 'BACKEND_NOT_CONFIGURED') {
-          applyUnconfiguredState();
-          return;
-        }
-        setSyncState('error', 'Connection issue');
-        showBanner(
-          'error',
-          'Unable to reach the live analytics backend',
-          'Could not retrieve the latest aggregated statistics. Please check your internet connection and try again.'
-        );
-        var pNote = document.getElementById('preview-status-note');
-        if (pNote) {
-          pNote.textContent = 'Unable to connect to the live Google Sheets feed right now.';
+      .catch(function () {
+        if (sid === activeSurvey) {
+          showNotice(
+            'error',
+            'Unable to load latest statistics',
+            'Please check your internet connection and click Refresh to try again.'
+          );
         }
       })
       .finally(function () {
-        isFetching = false;
-        setLoadingUI(false);
+        fetching[sid] = false;
+        if (sid === activeSurvey) setLoading(false);
       });
+  }
+
+  function selectSurvey(surveyId) {
+    activeSurvey = surveyId === 'survey02' ? 'survey02' : 'survey01';
+
+    document.querySelectorAll('.dashboard-tab-btn').forEach(function (btn) {
+      var isActive = btn.getAttribute('data-dashboard-tab') === activeSurvey;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', String(isActive));
+    });
+
+    var p1 = document.getElementById('dashboard-panel-survey01');
+    var p2 = document.getElementById('dashboard-panel-survey02');
+    if (p1) p1.classList.toggle('hidden', activeSurvey !== 'survey01');
+    if (p2) p2.classList.toggle('hidden', activeSurvey !== 'survey02');
+
+    refresh(activeSurvey, true);
   }
 
   function init() {
-    global.RuralEduCharts.buildCardsSkeleton();
+    global.SurveyPortalCharts.buildSkeleton('survey01');
+    global.SurveyPortalCharts.buildSkeleton('survey02');
 
-    var refreshBtn = document.getElementById('manual-refresh-btn');
+    document.querySelectorAll('.dashboard-tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectSurvey(btn.getAttribute('data-dashboard-tab'));
+      });
+    });
+
+    var refreshBtn = document.getElementById('dashboard-refresh-btn');
     if (refreshBtn) {
       refreshBtn.addEventListener('click', function () {
-        refresh(true);
+        refresh(activeSurvey, true);
       });
     }
 
-    // Initial load
-    refresh(false);
+    // Load both counts for homepage cards & active dashboard
+    refresh('survey01', false);
+    refresh('survey02', false);
 
-    // Automatic refresh every 60 seconds (never overlaps because of isFetching guard)
-    if (autoRefreshTimer) clearInterval(autoRefreshTimer);
-    autoRefreshTimer = setInterval(function () {
-      refresh(false);
-    }, global.RuralEduAPI.config.AUTO_REFRESH_MS);
+    if (autoTimer) clearInterval(autoTimer);
+    autoTimer = setInterval(function () {
+      refresh(activeSurvey, false);
+    }, global.SurveyPortalAPI.config.AUTO_REFRESH_MS);
   }
 
-  global.RuralEduDashboard = {
+  global.SurveyPortalDashboard = {
     init: init,
-    refresh: refresh
+    refresh: refresh,
+    selectSurvey: selectSurvey
   };
 })(window);

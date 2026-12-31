@@ -1,13 +1,12 @@
 /**
  * api.js
- * Cross-origin communication client between GitHub Pages (static frontend)
- * and the Google Apps Script Web App backend.
+ * Unified cross-origin communication client between GitHub Pages and the
+ * Google Apps Script Web App backend for BOTH surveys ('survey01' and 'survey02').
  *
  * Strategy:
- * - Reads (statistics, submission status, config): JSONP via <script> tag
- *   (reliable across GitHub Pages -> script.google.com -> script.googleusercontent.com)
- * - Writes (questionnaire submit): hidden <iframe> + form-encoded POST
- *   followed by verified requestId status polling via JSONP.
+ * - Reads (statistics, status, config): JSONP via <script> tag
+ * - Writes (submissions): hidden <iframe> + form-encoded POST + verified
+ *   requestId status polling via JSONP
  * - Never fabricates statistics and never claims success without backend confirmation.
  */
 
@@ -15,15 +14,12 @@
   'use strict';
 
   var API_CONFIG = {
-    // Paste your deployed Google Apps Script Web App URL here (ends in /exec).
-    // Example: 'https://script.google.com/macros/s/AKfycb.../exec'
+    // Live deployed Google Apps Script Web App URL (ends in /exec)
     APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbyWuG_JmeIRcwmulMxqCAgmXQfBQi8VESNnRctBR8enL9oot3h1w3Ip5cxYQZ3r6OQW/exec',
-
-    // Optional runtime override (useful for staging/testing via window.RURAL_EDU_CONFIG)
-    JSONP_TIMEOUT_MS: 15000,
+    JSONP_TIMEOUT_MS: 16000,
     POLL_INTERVAL_MS: 1800,
-    POLL_MAX_ATTEMPTS: 18, // ~32 seconds total confirmation window
-    AUTO_REFRESH_MS: 60000 // 60 seconds live dashboard sync
+    POLL_MAX_ATTEMPTS: 20,
+    AUTO_REFRESH_MS: 60000
   };
 
   var jsonpCounter = 0;
@@ -42,21 +38,14 @@
            /^http:\/\/127\.0\.0\.1:\d+\//i.test(url);
   }
 
-  function generateRequestId() {
+  function generateRequestId(surveyId) {
+    var prefix = (surveyId || 's1') + '_';
     if (global.crypto && typeof global.crypto.randomUUID === 'function') {
-      return 'req_' + global.crypto.randomUUID().replace(/-/g, '');
+      return 'req_' + prefix + global.crypto.randomUUID().replace(/-/g, '');
     }
-    return (
-      'req_' +
-      Date.now().toString(36) +
-      '_' +
-      Math.random().toString(36).slice(2, 12)
-    );
+    return 'req_' + prefix + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 12);
   }
 
-  /**
-   * Executes a read-only JSONP request against the configured Apps Script endpoint.
-   */
   function jsonpRequest(params) {
     return new Promise(function (resolve, reject) {
       var baseUrl = getEndpointUrl();
@@ -65,7 +54,7 @@
         return;
       }
 
-      var cbName = '__ruralEduCb_' + Date.now() + '_' + (++jsonpCounter);
+      var cbName = '__surveyPortalCb_' + Date.now() + '_' + (++jsonpCounter);
       var script = document.createElement('script');
       var settled = false;
       var timer = null;
@@ -116,65 +105,52 @@
     });
   }
 
-  /**
-   * Fetches aggregated public dashboard statistics from Google Sheets via Apps Script.
-   */
-  function fetchDashboardStatistics() {
-    return jsonpRequest({ action: 'stats' });
+  function fetchDashboardStatistics(surveyId) {
+    return jsonpRequest({ action: 'stats', surveyId: surveyId || 'survey01' });
   }
 
-  /**
-   * Polls backend confirmation status for a specific submission requestId.
-   */
   function fetchSubmissionStatus(requestId) {
     return jsonpRequest({ action: 'status', requestId: requestId });
   }
 
   /**
-   * Submits the questionnaire via hidden iframe form-encoded POST and polls
-   * getSubmissionStatus(requestId) until the backend explicitly confirms
-   * the Google Form submission succeeded or failed.
-   *
-   * @param {Object} answers Map of q1..q13 answers
-   * @param {string} honeypot Value of hidden website_url anti-spam input
-   * @param {Function} onProgress Optional status callback for UI feedback
+   * Submits either survey01 or survey02 via hidden-iframe form-encoded POST
+   * and verifies completion via requestId status polling.
    */
-  function submitQuestionnaire(answers, honeypot, onProgress) {
+  function submitQuestionnaire(surveyId, respondentName, answers, honeypot, onProgress) {
     if (!isConfigured()) {
-      return Promise.reject(
-        new Error(
-          'The Google Apps Script backend URL is not configured yet. Please set APPS_SCRIPT_URL in js/api.js after deploying the backend.'
-        )
-      );
+      return Promise.reject(new Error('The backend URL is not configured.'));
     }
 
+    var sid = surveyId || 'survey01';
     var endpoint = getEndpointUrl();
-    var requestId = generateRequestId();
+    var requestId = generateRequestId(sid);
     var payload = JSON.stringify({
+      surveyId: sid,
+      respondentName: String(respondentName || '').trim(),
       requestId: requestId,
       answers: answers,
       website_url: honeypot || ''
     });
 
     if (typeof onProgress === 'function') {
-      onProgress('Sending your responses to the server…');
+      onProgress('Sending your responses securely…');
     }
 
-    // Remove any previous transport nodes
-    var oldFrame = document.getElementById('rural-edu-submit-frame');
-    var oldForm = document.getElementById('rural-edu-submit-form');
+    var oldFrame = document.getElementById('survey-submit-frame');
+    var oldForm = document.getElementById('survey-submit-form');
     if (oldFrame && oldFrame.parentNode) oldFrame.parentNode.removeChild(oldFrame);
     if (oldForm && oldForm.parentNode) oldForm.parentNode.removeChild(oldForm);
 
     var iframe = document.createElement('iframe');
-    iframe.name = 'rural-edu-submit-frame';
-    iframe.id = 'rural-edu-submit-frame';
-    iframe.title = 'Questionnaire submission transport';
+    iframe.name = 'survey-submit-frame';
+    iframe.id = 'survey-submit-frame';
+    iframe.title = 'Survey submission transport';
     iframe.style.display = 'none';
     document.body.appendChild(iframe);
 
     var hiddenForm = document.createElement('form');
-    hiddenForm.id = 'rural-edu-submit-form';
+    hiddenForm.id = 'survey-submit-form';
     hiddenForm.method = 'POST';
     hiddenForm.action = endpoint;
     hiddenForm.target = iframe.name;
@@ -186,7 +162,6 @@
     input.name = 'payload';
     input.value = payload;
     hiddenForm.appendChild(input);
-
     document.body.appendChild(hiddenForm);
 
     return new Promise(function (resolve, reject) {
@@ -207,7 +182,6 @@
         else reject(value);
       }
 
-      // Secondary confirmation listener — still validates requestId match!
       function handlePostMessage(event) {
         var msg = event && event.data;
         if (!msg || msg.source !== 'rural-edu-gas' || !msg.result) return;
@@ -223,13 +197,12 @@
 
       global.addEventListener('message', handlePostMessage);
 
-      // Authoritative polling against getSubmissionStatus(requestId)
       function pollStatus() {
         if (done) return;
         attempts++;
 
         if (typeof onProgress === 'function' && attempts > 1) {
-          onProgress('Waiting for Google Forms confirmation…');
+          onProgress('Waiting for confirmation…');
         }
 
         fetchSubmissionStatus(requestId)
@@ -240,19 +213,11 @@
               return;
             }
             if (statusRes && statusRes.status === 'error') {
-              finish(
-                false,
-                new Error(statusRes.message || 'Unable to record your response.')
-              );
+              finish(false, new Error(statusRes.message || 'Unable to record your response.'));
               return;
             }
             if (attempts >= API_CONFIG.POLL_MAX_ATTEMPTS) {
-              finish(
-                false,
-                new Error(
-                  'We could not confirm your submission with Google Forms in time. Please check your connection and try again.'
-                )
-              );
+              finish(false, new Error('We could not confirm your submission in time. Your answers are preserved — please try again.'));
               return;
             }
             pollTimer = setTimeout(pollStatus, API_CONFIG.POLL_INTERVAL_MS);
@@ -260,32 +225,25 @@
           .catch(function () {
             if (done) return;
             if (attempts >= API_CONFIG.POLL_MAX_ATTEMPTS) {
-              finish(
-                false,
-                new Error(
-                  'Unable to reach the backend to verify your submission. Please try again.'
-                )
-              );
+              finish(false, new Error('Unable to reach the backend to verify your submission. Your answers are preserved — please try again.'));
               return;
             }
             pollTimer = setTimeout(pollStatus, API_CONFIG.POLL_INTERVAL_MS);
           });
       }
 
-      // Dispatch the hidden form POST
       try {
         hiddenForm.submit();
-      } catch (submitErr) {
+      } catch (err) {
         finish(false, new Error('Failed to send submission request from your browser.'));
         return;
       }
 
-      // Begin polling backend status shortly after POST dispatch
       pollTimer = setTimeout(pollStatus, 1400);
     });
   }
 
-  global.RuralEduAPI = {
+  global.SurveyPortalAPI = {
     config: API_CONFIG,
     getEndpointUrl: getEndpointUrl,
     isConfigured: isConfigured,
