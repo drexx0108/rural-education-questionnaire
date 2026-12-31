@@ -1,0 +1,17 @@
+# Credentials & local Apps Script tooling
+.clasprc.json
+.clasp.json
+*.env
+.env.*
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Local test / scratch artifacts
+node_modules/
+*.log
+_site/

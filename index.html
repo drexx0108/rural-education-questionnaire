@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Challenges of Teaching in the Countryside — Homework Questionnaire</title>
+  <meta
+    name="description"
+    content="Homework questionnaire and live analytics dashboard exploring the challenges, infrastructure, working conditions, and opportunities of primary school teaching in rural areas."
+  />
+  <meta property="og:title" content="Challenges of Teaching in the Countryside" />
+  <meta
+    property="og:description"
+    content="Exploring the challenges, experiences and opportunities of rural education."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#245C45" />
+
+  <!-- Google Fonts: Poppins (headings), Lato (body), Nunito (labels & stats) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Nunito:wght@600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Favicon & Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.svg" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Challenges of Teaching in the Countryside — Home">
+        <span class="brand-mark" aria-hidden="true">
+          <i data-lucide="book-open-text"></i>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Rural Education</span>
+          <span class="brand-subtitle">Homework Project</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list" id="nav-list">
+          <li><a href="#home" class="nav-link active" data-nav="home">Home</a></li>
+          <li><a href="#questionnaire" class="nav-link" data-nav="questionnaire">Questionnaire</a></li>
+          <li><a href="#results" class="nav-link" data-nav="results">Results &amp; Statistics</a></li>
+          <li><a href="#about" class="nav-link" data-nav="about">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#questionnaire" class="btn btn-primary btn-sm header-cta">
+          <i data-lucide="clipboard-edit"></i>
+          <span>Start Survey</span>
+        </a>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <i data-lucide="menu" id="menu-icon-open"></i>
+          <i data-lucide="x" id="menu-icon-close" class="hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" hidden>
+      <a href="#home" class="mobile-nav-link active" data-nav="home">
+        <i data-lucide="home"></i> Home
+      </a>
+      <a href="#questionnaire" class="mobile-nav-link" data-nav="questionnaire">
+        <i data-lucide="clipboard-list"></i> Questionnaire
+      </a>
+      <a href="#results" class="mobile-nav-link" data-nav="results">
+        <i data-lucide="bar-chart-3"></i> Results &amp; Statistics
+      </a>
+      <a href="#about" class="mobile-nav-link" data-nav="about">
+        <i data-lucide="info"></i> About
+      </a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== 1. HOMEPAGE ==================== -->
+    <section id="home" class="hero-section">
+      <div class="hero-media">
+        <img
+          src="assets/images/hero-rural-school.jpg"
+          alt="A sunlit rural primary schoolhouse surrounded by green countryside hills and trees"
+          class="hero-image"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+        <div class="hero-overlay" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <i data-lucide="graduation-cap"></i>
+          <span>Homework Assignment • Primary Education</span>
+        </div>
+
+        <h1 class="hero-title">Challenges of Teaching in the Countryside</h1>
+        <p class="hero-subtitle">
+          Exploring the challenges, experiences and opportunities of rural education.
+        </p>
+
+        <p class="hero-intro">
+          This questionnaire is part of a homework assignment that explores the difficulties faced
+          by primary school teachers working in rural areas, focusing on teaching challenges,
+          educational infrastructure, working conditions and possible improvements.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#questionnaire" class="btn btn-accent btn-lg">
+            <i data-lucide="pen-line"></i>
+            <span>Start Questionnaire</span>
+          </a>
+          <a href="#results" class="btn btn-outline-light btn-lg">
+            <i data-lucide="pie-chart"></i>
+            <span>View Results</span>
+          </a>
+        </div>
+
+        <div class="hero-highlights" aria-label="Questionnaire summary">
+          <div class="hero-highlight-item">
+            <span class="highlight-value">13</span>
+            <span class="highlight-label">Required Questions</span>
+          </div>
+          <div class="hero-divider" aria-hidden="true"></div>
+          <div class="hero-highlight-item">
+            <span class="highlight-value">4</span>
+            <span class="highlight-label">Visual Sections</span>
+          </div>
+          <div class="hero-divider" aria-hidden="true"></div>
+          <div class="hero-highlight-item">
+            <span class="highlight-value">~4 min</span>
+            <span class="highlight-label">Estimated Time</span>
+          </div>
+          <div class="hero-divider" aria-hidden="true"></div>
+          <div class="hero-highlight-item">
+            <span class="highlight-value">100%</span>
+            <span class="highlight-label">Aggregated &amp; Private</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" fill="none" preserveAspectRatio="none">
+          <path d="M0 36C240 76 480 0 720 34C960 68 1200 12 1440 42V72H0V36Z" fill="#F7F6F0" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Overview & Three Focus Cards -->
+    <section class="overview-section">
+      <div class="container">
+        <div class="section-heading text-center">
+          <span class="eyebrow">About the Questionnaire</span>
+          <h2>Listening to Teachers in Rural Classrooms</h2>
+          <p class="section-lead">
+            Every response completed on this page is submitted directly to the existing Google Form
+            and displayed alongside direct form responses in real time.
+          </p>
+        </div>
+
+        <div class="info-cards-grid">
+          <article class="info-card card-terracotta">
+            <div class="info-card-icon">
+              <i data-lucide="book-open-check"></i>
+            </div>
+            <h3>Teaching Challenges</h3>
+            <p>
+              Document daily classroom obstacles including teaching materials, class sizes, pupil
+              motivation, parental involvement, transportation, and lesson comprehension.
+            </p>
+            <a href="#section-2" class="info-card-link">
+              Explore Section 02 <i data-lucide="arrow-right"></i>
+            </a>
+          </article>
+
+          <article class="info-card card-sky">
+            <div class="info-card-icon">
+              <i data-lucide="school"></i>
+            </div>
+            <h3>School Infrastructure</h3>
+            <p>
+              Assess classroom equipment, internet connectivity, access to computers and projectors,
+              and overall working conditions experienced in rural and remote schools.
+            </p>
+            <a href="#section-3" class="info-card-link">
+              Explore Section 03 <i data-lucide="arrow-right"></i>
+            </a>
+          </article>
+
+          <article class="info-card card-forest">
+            <div class="info-card-icon">
+              <i data-lucide="lightbulb"></i>
+            </div>
+            <h3>Educational Improvements</h3>
+            <p>
+              Identify practical, teacher-driven recommendations — from training and resources to
+              infrastructure upgrades — that can strengthen rural primary schooling.
+            </p>
+            <a href="#section-4" class="info-card-link">
+              Explore Section 04 <i data-lucide="arrow-right"></i>
+            </a>
+          </article>
+        </div>
+
+        <!-- Questionnaire Statistics Preview -->
+        <div class="preview-stats-card" aria-labelledby="preview-stats-title">
+          <div class="preview-stats-header">
+            <div>
+              <span class="eyebrow eyebrow-sage">Live Snapshot</span>
+              <h3 id="preview-stats-title">Questionnaire Statistics Preview</h3>
+            </div>
+            <a href="#results" class="btn btn-secondary btn-sm">
+              <span>Open Full Dashboard</span>
+              <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+
+          <div class="preview-stats-grid">
+            <div class="preview-stat">
+              <span class="preview-stat-icon bg-forest-soft text-forest">
+                <i data-lucide="users"></i>
+              </span>
+              <div>
+                <span class="preview-stat-value" id="preview-total">—</span>
+                <span class="preview-stat-label">Total Responses</span>
+              </div>
+            </div>
+            <div class="preview-stat">
+              <span class="preview-stat-icon bg-yellow-soft text-dark">
+                <i data-lucide="briefcase"></i>
+              </span>
+              <div>
+                <span class="preview-stat-value preview-stat-text" id="preview-experience">Awaiting live data</span>
+                <span class="preview-stat-label">Most Common Experience</span>
+              </div>
+            </div>
+            <div class="preview-stat">
+              <span class="preview-stat-icon bg-sky-soft text-dark">
+                <i data-lucide="map-pin"></i>
+              </span>
+              <div>
+                <span class="preview-stat-value preview-stat-text" id="preview-location">Awaiting live data</span>
+                <span class="preview-stat-label">Most Common Location</span>
+              </div>
+            </div>
+            <div class="preview-stat">
+              <span class="preview-stat-icon bg-terracotta-soft text-dark">
+                <i data-lucide="alert-circle"></i>
+              </span>
+              <div>
+                <span class="preview-stat-value preview-stat-text" id="preview-challenge">Awaiting live data</span>
+                <span class="preview-stat-label">Most Reported Challenge</span>
+              </div>
+            </div>
+          </div>
+          <p class="preview-status-note" id="preview-status-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ONE-PAGE QUESTIONNAIRE ==================== -->
+    <section id="questionnaire" class="questionnaire-section">
+      <div class="container">
+        <div class="section-heading text-center">
+          <span class="eyebrow">Teacher Survey</span>
+          <h2>Questionnaire</h2>
+          <p class="section-lead">
+            All 13 questions are required. You may collapse or expand any section freely — your
+            answers are always preserved.
+          </p>
+        </div>
+
+        <!-- Sticky Progress & Section Quick-Navigation Bar -->
+        <div class="questionnaire-sticky-bar" id="questionnaire-sticky-bar">
+          <div class="progress-row">
+            <div class="progress-meta">
+              <span class="progress-icon" aria-hidden="true">
+                <i data-lucide="check-circle-2"></i>
+              </span>
+              <span id="progress-text" class="progress-text" aria-live="polite">
+                0 / 13 Questions Completed — 0%
+              </span>
+            </div>
+            <div class="progress-controls">
+              <button type="button" class="text-btn" id="expand-all-btn">Expand All</button>
+              <span class="dot-sep" aria-hidden="true">•</span>
+              <button type="button" class="text-btn" id="collapse-all-btn">Collapse All</button>
+            </div>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Questionnaire completion progress"
+            aria-valuemin="0"
+            aria-valuemax="13"
+            aria-valuenow="0"
+            id="progress-track"
+          >
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+
+          <nav class="section-stepper" aria-label="Questionnaire sections">
+            <a href="#section-1" class="step-link active" data-step="1">
+              <span class="step-num">01</span>
+              <span class="step-label">General Information</span>
+            </a>
+            <a href="#section-2" class="step-link" data-step="2">
+              <span class="step-num">02</span>
+              <span class="step-label">Teaching and Classroom Challenges</span>
+            </a>
+            <a href="#section-3" class="step-link" data-step="3">
+              <span class="step-num">03</span>
+              <span class="step-label">Infrastructure and Working Conditions</span>
+            </a>
+            <a href="#section-4" class="step-link" data-step="4">
+              <span class="step-num">04</span>
+              <span class="step-label">Solutions and Recommendations</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Validation Error Summary Banner -->
+        <div
+          id="validation-banner"
+          class="alert-banner alert-error hidden"
+          role="alert"
+          aria-live="assertive"
+        >
+          <i data-lucide="alert-triangle"></i>
+          <div>
+            <strong>Please complete all required questions before submitting.</strong>
+            <p id="validation-banner-detail"></p>
+          </div>
+        </div>
+
+        <!-- Submission Error Banner -->
+        <div
+          id="submit-error-banner"
+          class="alert-banner alert-error hidden"
+          role="alert"
+          aria-live="assertive"
+        >
+          <i data-lucide="wifi-off"></i>
+          <div>
+            <strong>Submission could not be confirmed.</strong>
+            <p id="submit-error-detail"></p>
+          </div>
+        </div>
+
+        <!-- Questionnaire Form -->
+        <form id="rural-questionnaire-form" novalidate>
+          <!-- Honeypot field for automated spam protection -->
+          <div class="sr-only-honeypot" aria-hidden="true">
+            <label for="website_url">Leave this field empty</label>
+            <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <!-- ========== SECTION 1: GENERAL INFORMATION ========== -->
+          <section class="q-section theme-forest" id="section-1" data-section="1">
+            <div class="q-section-header">
+              <div class="q-section-banner">
+                <img
+                  src="assets/images/section-general-info.jpg"
+                  alt="Primary school teacher preparing lesson materials at a wooden desk in a rural classroom"
+                  loading="lazy"
+                  width="1000"
+                  height="563"
+                />
+                <div class="q-banner-tint tint-forest" aria-hidden="true"></div>
+                <span class="section-badge badge-forest">01</span>
+              </div>
+
+              <div class="q-section-head-body">
+                <div class="q-section-titles">
+                  <span class="q-section-kicker">Section 01 • Questions 1–4</span>
+                  <h3>General Information</h3>
+                  <p>
+                    This section collects basic information about your teaching experience, subject,
+                    school location, and the grades you teach.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="section-toggle-btn"
+                  aria-expanded="true"
+                  aria-controls="section-1-body"
+                  data-target="section-1"
+                  aria-label="Toggle Section 1: General Information"
+                >
+                  <span class="toggle-status-label">Collapse</span>
+                  <i data-lucide="chevron-up" class="toggle-chevron"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="q-section-body" id="section-1-body">
+              <!-- Question 1 -->
+              <div class="question-card" data-question="q1" data-type="radio" data-section="1">
+                <fieldset>
+                  <legend class="question-legend">
+                    <span class="q-num">Q1</span>
+                    <span class="q-text">
+                      What is your teaching experience?
+                      <span class="req-star" aria-label="required">*</span>
+                    </span>
+                  </legend>
+                  <p class="q-type-hint">Select one answer</p>
+                  <div class="options-grid options-2col">
+                    <label class="choice-option">
+                      <input type="radio" name="q1" value="Less than one year" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Less than one year</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q1" value="1–5 years" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">1–5 years</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q1" value="6–10 years" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">6–10 years</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q1" value="More than 10 years" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">More than 10 years</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <p class="field-error" id="error-q1" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- Question 2 -->
+              <div class="question-card" data-question="q2" data-type="text" data-section="1">
+                <label class="question-legend" for="input-q2">
+                  <span class="q-num">Q2</span>
+                  <span class="q-text">
+                    What subject do you teach?
+                    <span class="req-star" aria-label="required">*</span>
+                  </span>
+                </label>
+                <p class="q-type-hint">Short text answer (e.g., Arabic, French, Mathematics, Science)</p>
+                <div class="text-input-wrap">
+                  <i data-lucide="book" class="input-icon" aria-hidden="true"></i>
+                  <input
+                    type="text"
+                    id="input-q2"
+                    name="q2"
+                    class="text-input"
+                    placeholder="Enter the subject you teach"
+                    maxlength="150"
+                    required
+                    autocomplete="off"
+                    aria-describedby="error-q2"
+                  />
+                </div>
+                <p class="field-error" id="error-q2" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- Question 3 -->
+              <div class="question-card" data-question="q3" data-type="radio" data-section="1">
+                <fieldset>
+                  <legend class="question-legend">
+                    <span class="q-num">Q3</span>
+                    <span class="q-text">
+                      Where is your school located?
+                      <span class="req-star" aria-label="required">*</span>
+                    </span>
+                  </legend>
+                  <p class="q-type-hint">Select one answer</p>
+                  <div class="options-grid options-3col">
+                    <label class="choice-option">
+                      <input type="radio" name="q3" value="Rural area" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Rural area</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q3" value="Remote village" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Remote village</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q3" value="Semi-rural area" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Semi-rural area</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <p class="field-error" id="error-q3" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- Question 4 -->
+              <div class="question-card" data-question="q4" data-type="checkbox" data-section="1">
+                <fieldset>
+                  <legend class="question-legend">
+                    <span class="q-num">Q4</span>
+                    <span class="q-text">
+                      What grade do you teach?
+                      <span class="req-star" aria-label="required">*</span>
+                    </span>
+                  </legend>
+                  <p class="q-type-hint">Multiple selection allowed — choose all that apply</p>
+                  <div class="options-grid options-3col">
+                    <label class="choice-option">
+                      <input type="checkbox" name="q4" value="3rd year primary" />
+                      <span class="choice-control checkbox-control" aria-hidden="true"></span>
+                      <span class="choice-label">3rd year primary</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="checkbox" name="q4" value="4th year primary" />
+                      <span class="choice-control checkbox-control" aria-hidden="true"></span>
+                      <span class="choice-label">4th year primary</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="checkbox" name="q4" value="5th year primary" />
+                      <span class="choice-control checkbox-control" aria-hidden="true"></span>
+                      <span class="choice-label">5th year primary</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <p class="field-error" id="error-q4" role="alert" aria-live="polite"></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== SECTION 2: TEACHING AND CLASSROOM CHALLENGES ========== -->
+          <section class="q-section theme-terracotta" id="section-2" data-section="2">
+            <div class="q-section-header">
+              <div class="q-section-banner">
+                <img
+                  src="assets/images/section-challenges.jpg"
+                  alt="Primary school teacher helping pupils study together at wooden desks in a rural classroom"
+                  loading="lazy"
+                  width="1000"
+                  height="563"
+                />
+                <div class="q-banner-tint tint-terracotta" aria-hidden="true"></div>
+                <span class="section-badge badge-terracotta">02</span>
+              </div>
+
+              <div class="q-section-head-body">
+                <div class="q-section-titles">
+                  <span class="q-section-kicker">Section 02 • Questions 5–8</span>
+                  <h3>Teaching and Classroom Challenges</h3>
+                  <p>
+                    This section explores the difficulties teachers experience during daily
+                    classroom activities and the factors that may affect pupils' learning.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="section-toggle-btn"
+                  aria-expanded="true"
+                  aria-controls="section-2-body"
+                  data-target="section-2"
+                  aria-label="Toggle Section 2: Teaching and Classroom Challenges"
+                >
+                  <span class="toggle-status-label">Collapse</span>
+                  <i data-lucide="chevron-up" class="toggle-chevron"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="q-section-body" id="section-2-body">
+              <!-- Question 5 -->
+              <div class="question-card" data-question="q5" data-type="checkbox" data-section="2">
+                <fieldset>
+                  <legend class="question-legend">
+                    <span class="q-num">Q5</span>
+                    <span class="q-text">
+                      What are the main difficulties you face when teaching in rural areas?
+                      <span class="req-star" aria-label="required">*</span>
+                    </span>
+                  </legend>
+                  <p class="q-type-hint">Multiple selection allowed — choose all that apply</p>
+                  <div class="options-grid options-2col">
+                    <label class="choice-option">
+                      <input type="checkbox" name="q5" value="Lack of teaching materials" />
+                      <span class="choice-control checkbox-control" aria-hidden="true"></span>
+                      <span class="choice-label">Lack of teaching materials</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="checkbox" name="q5" value="Overcrowded classrooms" />
+                      <span class="choice-control checkbox-control" aria-hidden="true"></span>
+                      <span class="choice-label">Overcrowded classrooms</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="checkbox" name="q5" value="Pupils' low learning motivation" />
+                      <span class="choice-control checkbox-control" aria-hidden="true"></span>
+                      <span class="choice-label">Pupils' low learning motivation</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="checkbox" name="q5" value="Lack of parental involvement" />
+                      <span class="choice-control checkbox-control" aria-hidden="true"></span>
+                      <span class="choice-label">Lack of parental involvement</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="checkbox" name="q5" value="Difficult transportation" />
+                      <span class="choice-control checkbox-control" aria-hidden="true"></span>
+                      <span class="choice-label">Difficult transportation</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="checkbox" name="q5" value="Poor school infrastructure" />
+                      <span class="choice-control checkbox-control" aria-hidden="true"></span>
+                      <span class="choice-label">Poor school infrastructure</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="checkbox" name="q5" value="Lack of technological resources" />
+                      <span class="choice-control checkbox-control" aria-hidden="true"></span>
+                      <span class="choice-label">Lack of technological resources</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <p class="field-error" id="error-q5" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- Question 6 -->
+              <div class="question-card" data-question="q6" data-type="radio" data-section="2">
+                <fieldset>
+                  <legend class="question-legend">
+                    <span class="q-num">Q6</span>
+                    <span class="q-text">
+                      Do you have access to enough teaching materials?
+                      <span class="req-star" aria-label="required">*</span>
+                    </span>
+                  </legend>
+                  <p class="q-type-hint">Select one answer</p>
+                  <div class="options-grid options-scale">
+                    <label class="choice-option">
+                      <input type="radio" name="q6" value="Always" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Always</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q6" value="Often" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Often</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q6" value="Sometimes" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Sometimes</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q6" value="Rarely" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Rarely</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q6" value="Never" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Never</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <p class="field-error" id="error-q6" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- Question 7 -->
+              <div class="question-card" data-question="q7" data-type="radio" data-section="2">
+                <fieldset>
+                  <legend class="question-legend">
+                    <span class="q-num">Q7</span>
+                    <span class="q-text">
+                      Do pupils face difficulties understanding lessons?
+                      <span class="req-star" aria-label="required">*</span>
+                    </span>
+                  </legend>
+                  <p class="q-type-hint">Select one answer</p>
+                  <div class="options-grid options-2col">
+                    <label class="choice-option">
+                      <input type="radio" name="q7" value="Yes, frequently" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Yes, frequently</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q7" value="Sometimes" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Sometimes</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q7" value="Rarely" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Rarely</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q7" value="Never" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Never</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <p class="field-error" id="error-q7" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- Question 8 -->
+              <div class="question-card" data-question="q8" data-type="radio" data-section="2">
+                <fieldset>
+                  <legend class="question-legend">
+                    <span class="q-num">Q8</span>
+                    <span class="q-text">
+                      Does the rural environment affect pupils' academic performance?
+                      <span class="req-star" aria-label="required">*</span>
+                    </span>
+                  </legend>
+                  <p class="q-type-hint">Select one answer</p>
+                  <div class="options-grid options-3col">
+                    <label class="choice-option">
+                      <input type="radio" name="q8" value="Yes" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Yes</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q8" value="No" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">No</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q8" value="To some extent" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">To some extent</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <p class="field-error" id="error-q8" role="alert" aria-live="polite"></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== SECTION 3: INFRASTRUCTURE AND WORKING CONDITIONS ========== -->
+          <section class="q-section theme-sky" id="section-3" data-section="3">
+            <div class="q-section-header">
+              <div class="q-section-banner">
+                <img
+                  src="assets/images/section-infrastructure.jpg"
+                  alt="Rural classroom desk with an open laptop and stacked textbooks beside a sunlit window overlooking countryside hills"
+                  loading="lazy"
+                  width="1000"
+                  height="563"
+                />
+                <div class="q-banner-tint tint-sky" aria-hidden="true"></div>
+                <span class="section-badge badge-sky">03</span>
+              </div>
+
+              <div class="q-section-head-body">
+                <div class="q-section-titles">
+                  <span class="q-section-kicker">Section 03 • Questions 9–12</span>
+                  <h3>Infrastructure and Working Conditions</h3>
+                  <p>
+                    This section examines the quality of school infrastructure, access to
+                    technological resources, and teachers' working conditions.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="section-toggle-btn"
+                  aria-expanded="true"
+                  aria-controls="section-3-body"
+                  data-target="section-3"
+                  aria-label="Toggle Section 3: Infrastructure and Working Conditions"
+                >
+                  <span class="toggle-status-label">Collapse</span>
+                  <i data-lucide="chevron-up" class="toggle-chevron"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="q-section-body" id="section-3-body">
+              <!-- Question 9 -->
+              <div class="question-card" data-question="q9" data-type="radio" data-section="3">
+                <fieldset>
+                  <legend class="question-legend">
+                    <span class="q-num">Q9</span>
+                    <span class="q-text">
+                      Does your school have a stable internet connection?
+                      <span class="req-star" aria-label="required">*</span>
+                    </span>
+                  </legend>
+                  <p class="q-type-hint">Select one answer</p>
+                  <div class="options-grid options-3col">
+                    <label class="choice-option">
+                      <input type="radio" name="q9" value="Yes" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Yes</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q9" value="No" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">No</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q9" value="Sometimes" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Sometimes</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <p class="field-error" id="error-q9" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- Question 10 -->
+              <div class="question-card" data-question="q10" data-type="radio" data-section="3">
+                <fieldset>
+                  <legend class="question-legend">
+                    <span class="q-num">Q10</span>
+                    <span class="q-text">
+                      Are classrooms adequately equipped?
+                      <span class="req-star" aria-label="required">*</span>
+                    </span>
+                  </legend>
+                  <p class="q-type-hint">Select one answer</p>
+                  <div class="options-grid options-3col">
+                    <label class="choice-option">
+                      <input type="radio" name="q10" value="Yes" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Yes</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q10" value="Partially" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Partially</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q10" value="No" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">No</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <p class="field-error" id="error-q10" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- Question 11 -->
+              <div class="question-card" data-question="q11" data-type="radio" data-section="3">
+                <fieldset>
+                  <legend class="question-legend">
+                    <span class="q-num">Q11</span>
+                    <span class="q-text">
+                      Do you have access to technological tools such as computers and projectors?
+                      <span class="req-star" aria-label="required">*</span>
+                    </span>
+                  </legend>
+                  <p class="q-type-hint">Select one answer</p>
+                  <div class="options-grid options-3col">
+                    <label class="choice-option">
+                      <input type="radio" name="q11" value="Yes" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Yes</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q11" value="No" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">No</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q11" value="Limited access" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Limited access</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <p class="field-error" id="error-q11" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- Question 12 -->
+              <div class="question-card" data-question="q12" data-type="radio" data-section="3">
+                <fieldset>
+                  <legend class="question-legend">
+                    <span class="q-num">Q12</span>
+                    <span class="q-text">
+                      How would you describe your working conditions?
+                      <span class="req-star" aria-label="required">*</span>
+                    </span>
+                  </legend>
+                  <p class="q-type-hint">Select one answer</p>
+                  <div class="options-grid options-2col">
+                    <label class="choice-option">
+                      <input type="radio" name="q12" value="Excellent" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Excellent</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q12" value="Good" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Good</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q12" value="Average" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Average</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="radio" name="q12" value="Poor" required />
+                      <span class="choice-control radio-control" aria-hidden="true"></span>
+                      <span class="choice-label">Poor</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <p class="field-error" id="error-q12" role="alert" aria-live="polite"></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== SECTION 4: SOLUTIONS AND RECOMMENDATIONS ========== -->
+          <section class="q-section theme-lavender" id="section-4" data-section="4">
+            <div class="q-section-header">
+              <div class="q-section-banner">
+                <img
+                  src="assets/images/section-solutions.jpg"
+                  alt="Colorful schoolbooks, wooden globe, pencils, notebooks, and a potted sage plant beside a sunlit window"
+                  loading="lazy"
+                  width="1000"
+                  height="563"
+                />
+                <div class="q-banner-tint tint-lavender" aria-hidden="true"></div>
+                <span class="section-badge badge-lavender">04</span>
+              </div>
+
+              <div class="q-section-head-body">
+                <div class="q-section-titles">
+                  <span class="q-section-kicker">Section 04 • Question 13</span>
+                  <h3>Solutions and Recommendations</h3>
+                  <p>
+                    This final section aims to identify practical improvements that could make
+                    teaching in rural schools easier and improve the educational experience of
+                    pupils.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="section-toggle-btn"
+                  aria-expanded="true"
+                  aria-controls="section-4-body"
+                  data-target="section-4"
+                  aria-label="Toggle Section 4: Solutions and Recommendations"
+                >
+                  <span class="toggle-status-label">Collapse</span>
+                  <i data-lucide="chevron-up" class="toggle-chevron"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="q-section-body" id="section-4-body">
+              <!-- Question 13 -->
+              <div class="question-card" data-question="q13" data-type="checkbox" data-section="4">
+                <fieldset>
+                  <legend class="question-legend">
+                    <span class="q-num">Q13</span>
+                    <span class="q-text">
+                      What improvements would make teaching in rural schools easier?
+                      <span class="req-star" aria-label="required">*</span>
+                    </span>
+                  </legend>
+                  <p class="q-type-hint">Multiple selection allowed — choose all that apply</p>
+                  <div class="options-grid options-2col">
+                    <label class="choice-option">
+                      <input type="checkbox" name="q13" value="Providing more teaching materials" />
+                      <span class="choice-control checkbox-control" aria-hidden="true"></span>
+                      <span class="choice-label">Providing more teaching materials</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="checkbox" name="q13" value="Improving school infrastructure" />
+                      <span class="choice-control checkbox-control" aria-hidden="true"></span>
+                      <span class="choice-label">Improving school infrastructure</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="checkbox" name="q13" value="Providing teacher training" />
+                      <span class="choice-control checkbox-control" aria-hidden="true"></span>
+                      <span class="choice-label">Providing teacher training</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="checkbox" name="q13" value="Improving transportation" />
+                      <span class="choice-control checkbox-control" aria-hidden="true"></span>
+                      <span class="choice-label">Improving transportation</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="checkbox" name="q13" value="Increasing parental involvement" />
+                      <span class="choice-control checkbox-control" aria-hidden="true"></span>
+                      <span class="choice-label">Increasing parental involvement</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="checkbox" name="q13" value="Providing digital resources" />
+                      <span class="choice-control checkbox-control" aria-hidden="true"></span>
+                      <span class="choice-label">Providing digital resources</span>
+                    </label>
+                    <label class="choice-option">
+                      <input type="checkbox" name="q13" value="Reducing classroom overcrowding" />
+                      <span class="choice-control checkbox-control" aria-hidden="true"></span>
+                      <span class="choice-label">Reducing classroom overcrowding</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <p class="field-error" id="error-q13" role="alert" aria-live="polite"></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Submit Card -->
+          <div class="submit-card">
+            <div class="submit-info">
+              <i data-lucide="shield-check"></i>
+              <p>
+                Your answers are recorded directly in the official Google Form and displayed only
+                as anonymous aggregated statistics on the dashboard.
+              </p>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-submit" id="submit-btn">
+              <span class="btn-label">
+                <i data-lucide="send"></i>
+                <span>Submit Questionnaire</span>
+              </span>
+              <span class="btn-loading hidden" aria-hidden="true">
+                <span class="spinner"></span>
+                <span>Submitting &amp; Verifying…</span>
+              </span>
+            </button>
+            <p class="submit-status-text" id="submit-status-text" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <!-- Success Confirmation Card (Shown ONLY after backend confirmation) -->
+        <div
+          id="submission-success-card"
+          class="success-card hidden"
+          role="status"
+          aria-live="polite"
+        >
+          <img
+            src="assets/illustrations/success-celebration.svg"
+            alt="Celebration illustration representing a completed questionnaire response"
+            class="success-illustration"
+            width="260"
+            height="200"
+          />
+          <span class="eyebrow eyebrow-sage">Submission Confirmed</span>
+          <h3>Response Recorded Successfully</h3>
+          <p class="success-message">
+            Thank you for participating in this questionnaire. Your responses are valuable and will
+            contribute to understanding the challenges of teaching in rural areas.
+          </p>
+          <div class="success-actions">
+            <a href="#home" class="btn btn-primary btn-lg" id="return-home-btn">
+              <i data-lucide="home"></i>
+              <span>Return Home</span>
+            </a>
+            <a href="#results" class="btn btn-secondary btn-lg" id="success-view-results-btn">
+              <i data-lucide="bar-chart-3"></i>
+              <span>View Results</span>
+            </a>
+          </div>
+          <button type="button" class="text-btn mt-4" id="submit-another-btn">
+            Submit another response
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS & STATISTICS DASHBOARD ==================== -->
+    <section id="results" class="dashboard-section">
+      <div class="container">
+        <div class="dashboard-header">
+          <div>
+            <span class="eyebrow">Summary Analytics</span>
+            <h2>Results &amp; Statistics</h2>
+            <p class="section-lead-left">
+              Aggregated insights combining responses from both the Google Form and this website.
+              Individual responses remain private.
+            </p>
+          </div>
+        </div>
+
+        <!-- Connection / Unconfigured / Error Banner -->
+        <div id="dashboard-banner" class="dashboard-notice hidden" role="status" aria-live="polite">
+          <i data-lucide="info" id="dashboard-banner-icon"></i>
+          <div>
+            <strong id="dashboard-banner-title">Live backend not yet connected</strong>
+            <p id="dashboard-banner-message"></p>
+          </div>
+        </div>
+
+        <!-- Four KPI Summary Cards -->
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-forest">
+            <div class="kpi-icon"><i data-lucide="users"></i></div>
+            <div class="kpi-body">
+              <span class="kpi-label">Total Responses</span>
+              <strong class="kpi-value" id="kpi-total-responses">0</strong>
+              <span class="kpi-sub" id="kpi-total-sub">Real submissions recorded</span>
+            </div>
+          </article>
+
+          <article class="kpi-card kpi-yellow">
+            <div class="kpi-icon"><i data-lucide="briefcase"></i></div>
+            <div class="kpi-body">
+              <span class="kpi-label">Most Common Teaching Experience</span>
+              <strong class="kpi-value kpi-value-sm" id="kpi-common-experience">No data yet</strong>
+              <span class="kpi-sub" id="kpi-experience-sub">Question 1</span>
+            </div>
+          </article>
+
+          <article class="kpi-card kpi-sky">
+            <div class="kpi-icon"><i data-lucide="map-pin"></i></div>
+            <div class="kpi-body">
+              <span class="kpi-label">Most Common School Location</span>
+              <strong class="kpi-value kpi-value-sm" id="kpi-common-location">No data yet</strong>
+              <span class="kpi-sub" id="kpi-location-sub">Question 3</span>
+            </div>
+          </article>
+
+          <article class="kpi-card kpi-terracotta">
+            <div class="kpi-icon"><i data-lucide="alert-circle"></i></div>
+            <div class="kpi-body">
+              <span class="kpi-label">Most Reported Teaching Challenge</span>
+              <strong class="kpi-value kpi-value-sm" id="kpi-common-challenge">No data yet</strong>
+              <span class="kpi-sub" id="kpi-challenge-sub">Question 5</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Loading Skeleton Indicator -->
+        <div id="dashboard-loading-bar" class="dashboard-loading hidden" aria-hidden="true">
+          <span class="spinner spinner-sm"></span>
+          <span>Refreshing statistics from Google Sheets…</span>
+        </div>
+
+        <!-- 13 Question Charts Grid (Rendered & Managed by js/charts.js + js/dashboard.js) -->
+        <div class="charts-grid" id="charts-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ABOUT ==================== -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media">
+            <div class="about-image-frame">
+              <img
+                src="assets/images/about-rural-education.jpg"
+                alt="Rural primary school pupils walking down a sunlit country lane toward a village schoolhouse"
+                loading="lazy"
+                width="1000"
+                height="750"
+              />
+            </div>
+            <div class="about-float-card">
+              <i data-lucide="database"></i>
+              <div>
+                <strong>Single Source of Truth</strong>
+                <span>Connected to one official Google Form &amp; linked Google Sheet</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-content">
+            <span class="eyebrow">Homework Assignment</span>
+            <h2>About This Homework</h2>
+            <p>
+              <strong>Challenges of Teaching in the Countryside</strong> is a homework project
+              prepared by <strong>Teacher Chegrouche Abderrazak</strong> to hear directly from
+              primary school teachers working in rural, remote village, and semi-rural areas.
+            </p>
+
+            <div class="about-pillars">
+              <div class="pillar-item">
+                <span class="pillar-icon bg-forest-soft text-forest">
+                  <i data-lucide="lock"></i>
+                </span>
+                <div>
+                  <h4>Privacy First</h4>
+                  <p>
+                    The underlying spreadsheet stays private. Visitors see only aggregated counts
+                    and percentages — never individual answers or personal details.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pillar-item">
+                <span class="pillar-icon bg-terracotta-soft text-dark">
+                  <i data-lucide="check-square"></i>
+                </span>
+                <div>
+                  <h4>Consistent Questions</h4>
+                  <p>
+                    All 13 questions and answer options match the original Google Form verbatim,
+                    with validation to ensure complete and accurate responses.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pillar-item">
+                <span class="pillar-icon bg-lavender-soft text-dark">
+                  <i data-lucide="refresh-cw"></i>
+                </span>
+                <div>
+                  <h4>Live Summary Dashboard</h4>
+                  <p>
+                    Charts update with verified response counts so teachers and classmates can
+                    follow the results as responses arrive.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="brand brand-light">
+          <span class="brand-mark brand-mark-light" aria-hidden="true">
+            <i data-lucide="book-open-text"></i>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">Challenges of Teaching in the Countryside</span>
+            <span class="brand-subtitle">Homework Questionnaire &amp; Live Dashboard</span>
+          </span>
+        </a>
+        <p class="footer-copy">
+          A homework questionnaire exploring teaching challenges, school infrastructure, working
+          conditions, and practical improvements in rural primary schools.
+        </p>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#questionnaire">Questionnaire</a></li>
+          <li><a href="#results">Results &amp; Statistics</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Survey Sections</h4>
+        <ul>
+          <li><a href="#section-1">01 — General Information</a></li>
+          <li><a href="#section-2">02 — Teaching Challenges</a></li>
+          <li><a href="#section-3">03 — Infrastructure</a></li>
+          <li><a href="#section-4">04 — Solutions</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="footer-year">2026</span> Challenges of Teaching in the Countryside. All responses are aggregated and private.</p>
+        <p class="footer-tech">
+          Powered by Google Forms, Google Sheets.<br />
+          By Teacher Chegrouche Abderrazak.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- External Libraries (pinned versions) -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+
+  <!-- Application Scripts -->
+  <script src="js/api.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/questionnaire.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" fill="none" role="img" aria-label="Questionnaire submitted illustration">
+  <ellipse cx="130" cy="172" rx="88" ry="12" fill="#A8BDA2" fill-opacity="0.3"/>
+  <circle cx="130" cy="94" r="68" fill="#F4D58D" fill-opacity="0.28"/>
+  <circle cx="130" cy="94" r="52" fill="#FFFFFF" stroke="#A8BDA2" stroke-width="2"/>
+  <!-- Soft botanical leaves -->
+  <path d="M58 134C40 120 38 96 52 78C68 92 70 116 58 134Z" fill="#A8BDA2"/>
+  <path d="M58 134C50 115 50 96 52 78" stroke="#245C45" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M202 134C220 120 222 96 208 78C192 92 190 116 202 134Z" fill="#A8BDA2"/>
+  <path d="M202 134C210 115 210 96 208 78" stroke="#245C45" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M74 148C56 144 46 130 48 114C66 118 76 132 74 148Z" fill="#245C45" fill-opacity="0.82"/>
+  <path d="M186 148C204 144 214 130 212 114C194 118 184 132 186 148Z" fill="#245C45" fill-opacity="0.82"/>
+  <!-- Open book base -->
+  <path d="M74 142C94 134 114 136 130 146C146 136 166 134 186 142V156C166 148 146 150 130 160C114 150 94 148 74 156V142Z" fill="#F7F6F0" stroke="#245C45" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M130 146V160" stroke="#245C45" stroke-width="2"/>
+  <!-- Terracotta seal + check -->
+  <circle cx="130" cy="88" r="30" fill="#245C45"/>
+  <circle cx="130" cy="88" r="24" stroke="#F4D58D" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M118 89L126.5 97.5L143 79" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Accent sparkles -->
+  <circle cx="82" cy="50" r="4" fill="#C98B68"/>
+  <circle cx="182" cy="52" r="5" fill="#78B9D0"/>
+  <circle cx="164" cy="34" r="3.5" fill="#B7A5D6"/>
+  <circle cx="98" cy="36" r="3" fill="#F4D58D"/>
+  <path d="M196 42L198 48L204 50L198 52L196 58L194 52L188 50L194 48L196 42Z" fill="#C98B68"/>
+</svg>
