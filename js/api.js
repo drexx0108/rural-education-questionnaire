@@ -17,7 +17,7 @@
   var API_CONFIG = {
     // Paste your deployed Google Apps Script Web App URL here (ends in /exec).
     // Example: 'https://script.google.com/macros/s/AKfycb.../exec'
-    APPS_SCRIPT_URL: '',
+    APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbyWuG_JmeIRcwmulMxqCAgmXQfBQi8VESNnRctBR8enL9oot3h1w3Ip5cxYQZ3r6OQW/exec',
 
     // Optional runtime override (useful for staging/testing via window.RURAL_EDU_CONFIG)
     JSONP_TIMEOUT_MS: 15000,
