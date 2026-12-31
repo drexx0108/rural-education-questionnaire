@@ -2361,16 +2361,17 @@ section[id] {
     grid-template-columns: 1fr;
   }
 
+  .chart-body-doughnut,
   .chart-card-wide .chart-body-doughnut {
-  max-width: 720px;
-  width: 100%;
-  margin: 0 auto;
-  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
-  gap: 32px;
-}
-
-.chart-body-doughnut {
     grid-template-columns: 1fr;
+    gap: 18px;
+    max-width: none;
+  }
+
+  .chart-body-doughnut .canvas-wrap {
+    max-width: 240px;
+    height: 220px;
+    margin: 0 auto;
   }
 
   .sync-meta {
